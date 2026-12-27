@@ -1,0 +1,35 @@
+==============================================================
+                 CRYPTGUARD
+       PASSWORD STRENGTH CHECKER & GENERATOR
+==============================================================
+
+Choose an option (1-3): 1
+Enter a fictional password to analyse: DemoPass123!
+
+Strength score : 95/100
+Rating         : Very Strong
+Checks:
+  [✓] Length
+  [✓] Uppercase
+  [✓] Lowercase
+  [✓] Numbers
+  [✓] Symbols
+Suggestion     : Looks strong by these basic checks. Use it only for one account.
+
+Choose an option (1-3): 2
+Password length (8-64): 16
+Include uppercase letters? [Y/n]: y
+Include lowercase letters? [Y/n]: y
+Include numbers? [Y/n]: y
+Include symbols? [Y/n]: y
+Exclude confusing characters? [y/N]: y
+
+Generated password: <fresh random 16-character password appears here>
+Tip: Save it in a trusted password manager.
+
+Choose an option (1-3): 3
+
+Thank you for using CRYPTGUARD. Stay secure!
+==============================================================
+
+Note: Run `python sample_run.py` to display a live reproducible demo with a freshly generated password.

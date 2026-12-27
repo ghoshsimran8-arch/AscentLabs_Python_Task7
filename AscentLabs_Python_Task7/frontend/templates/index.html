@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CRYPTGUARD password strength checker and secure password generator.">
+  <meta name="theme-color" content="#0a1020">
+  <title>CRYPTGUARD — Password Security Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="CRYPTGUARD home">
+      <span class="brand-mark"><img src="{{ url_for('static', filename='images/shield.svg') }}" alt=""></span>
+      <span><strong>CRYPTGUARD</strong><small>PASSWORD SECURITY LAB</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#checker">Strength checker</a><a href="#generator">Generator</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">◐</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> PERSONAL PASSWORD SECURITY</div>
+        <h1>Your passwords.<br><span>Your protection.</span></h1>
+        <p>Check password strength and create stronger, random credentials — all in one focused security workspace.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#checker">Check a password <span>↗</span></a>
+          <a class="button button-ghost" href="#generator">Generate password</a>
+        </div>
+        <div class="trust-note"><span class="mini-shield">✓</span> Passwords are processed in memory and are not saved by this app.</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative digital shield illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="art-glow"></div>
+        <img src="{{ url_for('static', filename='images/shield.svg') }}" alt="Blue shield and lock illustration">
+        <div class="floating-chip chip-top"><span class="chip-dot"></span> ENCRYPTION READY</div>
+        <div class="floating-chip chip-bottom"> <span>✦</span> SECURITY FIRST</div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div><div class="eyebrow">YOUR SECURITY TOOLKIT</div><h2>Two tools. One safer habit.</h2></div>
+      <p>Simple checks and secure generation to help you make better password choices.</p>
+    </section>
+
+    <section class="tools-grid">
+      <article class="panel checker-panel" id="checker">
+        <div class="panel-heading">
+          <div class="panel-icon blue-icon">⌁</div>
+          <div><div class="eyebrow">01 / ANALYSE</div><h3>Password strength checker</h3></div>
+          <span class="live-tag"><i></i> LIVE TOOL</span>
+        </div>
+        <p class="panel-description">Enter a password to see how it performs against basic strength criteria.</p>
+        <form id="checkerForm">
+          <label class="field-label" for="passwordInput">YOUR PASSWORD</label>
+          <div class="input-wrap">
+            <input id="passwordInput" type="password" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="Enter a password to analyse">
+            <button class="icon-button" id="togglePassword" type="button" aria-label="Show password">◎</button>
+          </div>
+          <button class="button button-primary full-button" type="submit">Analyse password <span>→</span></button>
+        </form>
+        <div class="analysis-result" id="analysisResult" aria-live="polite">
+          <div class="result-top"><span class="field-label">STRENGTH SCORE</span><span class="score-value" id="scoreValue">—<small>/100</small></span></div>
+          <div class="meter"><div id="meterFill"></div></div>
+          <div class="rating-row"><strong id="ratingLabel">Awaiting analysis</strong><span id="lengthLabel">0 characters</span></div>
+          <div class="criteria-grid">
+            <div class="criterion" data-check="length"><span class="criterion-mark">○</span><span>12+ characters</span></div>
+            <div class="criterion" data-check="uppercase"><span class="criterion-mark">○</span><span>Uppercase letters</span></div>
+            <div class="criterion" data-check="lowercase"><span class="criterion-mark">○</span><span>Lowercase letters</span></div>
+            <div class="criterion" data-check="numbers"><span class="criterion-mark">○</span><span>Numbers</span></div>
+            <div class="criterion" data-check="symbols"><span class="criterion-mark">○</span><span>Special symbols</span></div>
+          </div>
+          <p class="advice" id="adviceText">Your analysis will appear here. Try a fictional example first.</p>
+        </div>
+        <p class="privacy-note">For privacy, avoid entering a password you currently use for an important account.</p>
+      </article>
+
+      <article class="panel generator-panel" id="generator">
+        <div class="panel-heading">
+          <div class="panel-icon violet-icon">✳</div>
+          <div><div class="eyebrow">02 / CREATE</div><h3>Password generator</h3></div>
+          <span class="secure-tag">SECURE RANDOM</span>
+        </div>
+        <p class="panel-description">Choose your settings and generate a new random password using Python's secrets module.</p>
+        <div class="length-row"><label class="field-label" for="lengthSlider">PASSWORD LENGTH</label><strong><span id="lengthValue">16</span> <small>CHARS</small></strong></div>
+        <input id="lengthSlider" class="range-slider" type="range" min="8" max="64" value="16">
+        <div class="range-labels"><span>8 characters</span><span>64 characters</span></div>
+        <div class="option-title field-label">CHARACTER OPTIONS</div>
+        <div class="options-grid">
+          <label class="option-card"><input type="checkbox" id="uppercase" checked><span class="fake-check"></span><span><b>ABC</b><small>Uppercase</small></span></label>
+          <label class="option-card"><input type="checkbox" id="lowercase" checked><span class="fake-check"></span><span><b>abc</b><small>Lowercase</small></span></label>
+          <label class="option-card"><input type="checkbox" id="numbers" checked><span class="fake-check"></span><span><b>123</b><small>Numbers</small></span></label>
+          <label class="option-card"><input type="checkbox" id="symbols" checked><span class="fake-check"></span><span><b>!@#</b><small>Symbols</small></span></label>
+        </div>
+        <label class="exclude-option"><input type="checkbox" id="excludeConfusing"><span class="fake-check"></span><span><b>Exclude confusing characters</b><small>Skip 0, O, 1, l, I and |</small></span></label>
+        <div class="generated-box">
+          <div class="generated-top"><span class="field-label">GENERATED PASSWORD</span><span class="generated-status"><i></i> READY</span></div>
+          <div class="generated-output"><output id="generatedPassword">Click generate to create a password</output><button id="copyButton" class="copy-button" type="button" aria-label="Copy generated password" title="Copy password">▢</button></div>
+          <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+        </div>
+        <div class="generator-actions">
+          <button class="button button-primary generate-button" id="generateButton" type="button">✦ Generate password</button>
+          <button class="button button-ghost refresh-button" id="refreshButton" type="button" aria-label="Generate another password">↻</button>
+        </div>
+        <p class="privacy-note">Generated passwords are not stored. Copy one only when you're ready to save it in a trusted password manager.</p>
+      </article>
+    </section>
+
+    <section class="bottom-banner">
+      <div class="banner-icon">⬡</div><div><h3>Make every account harder to guess.</h3><p>Use long, unique passwords and store them in a reputable password manager.</p></div>
+      <span class="banner-decoration">CRYPTGUARD / 007</span>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="#">CRYPTGUARD</a><span>Built with Python + Flask · Ascent Labs Python Task 7</span><span>CHECK. GENERATE. PROTECT.</span></footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none">
+ <defs>
+  <linearGradient id="shield" x1="65" y1="30" x2="265" y2="315" gradientUnits="userSpaceOnUse"><stop stop-color="#8BE5FF"/><stop offset=".48" stop-color="#319CEB"/><stop offset="1" stop-color="#6558D9"/></linearGradient>
+  <linearGradient id="inner" x1="92" y1="74" x2="228" y2="284" gradientUnits="userSpaceOnUse"><stop stop-color="#163E69"/><stop offset="1" stop-color="#111A3B"/></linearGradient>
+  <filter id="glow" x="0" y="0" width="320" height="360" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter>
+ </defs>
+ <path d="M160 18 278 66v91c0 82-49 143-118 185C91 300 42 239 42 157V66L160 18Z" fill="#279CEB" opacity=".28" filter="url(#glow)"/>
+ <path d="M160 18 278 66v91c0 82-49 143-118 185C91 300 42 239 42 157V66L160 18Z" fill="url(#shield)" stroke="#A8E9FF" stroke-width="3"/>
+ <path d="M160 43 254 81v76c0 66-37 119-94 156-57-37-94-90-94-156V81l94-38Z" fill="url(#inner)" stroke="#76D5FF" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M160 95c-27 0-48 21-48 48v17h-10c-7 0-12 5-12 12v68c0 7 5 12 12 12h116c7 0 12-5 12-12v-68c0-7-5-12-12-12h-10v-17c0-27-21-48-48-48Zm-27 48a27 27 0 1 1 54 0v17h-54v-17Zm27 42a15 15 0 0 1 8 28v15h-16v-15a15 15 0 0 1 8-28Z" fill="url(#shield)"/>
+ <path d="m126 284 23 22 47-54" stroke="#9CEBFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+ <circle cx="55" cy="104" r="4" fill="#91E4FF"/><circle cx="270" cy="218" r="4" fill="#A997FF"/><path d="M22 196h28M270 119h28M235 35l12-12m-174 0 12 12" stroke="#70CFFF" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>
