@@ -1,168 +1,235 @@
-# CRYPTGUARD — Password Strength Checker & Generator
+# 🔐 CRYPTGUARD – Password Strength Checker & Generator
 
-**Ascent Labs · Python Task 7**
+A Python-based Password Strength Checker and Secure Password Generator built as part of **Task 7 of my Python Programming Internship at Ascent Labs**.
 
-CRYPTGUARD is a responsive cybersecurity-themed web application built with Python and Flask. It checks a password against basic strength criteria and generates random passwords using Python's cryptographically secure `secrets` module.
+CRYPTGUARD helps users understand how strong their passwords are and generate secure random passwords according to their preferred requirements. It features a modern, dark-themed cybersecurity dashboard built using Python, Flask, HTML and CSS.
 
-> **Privacy note:** This project does not save passwords. Avoid entering a password you currently use for an important account. The strength score is an educational heuristic, not a guarantee that a password is safe from attack.
+---
 
-## Features
+## ✨ Features
 
-### Password strength checker
-- Analyses length, uppercase letters, lowercase letters, numbers and special symbols.
-- Returns a numerical score out of 100.
-- Assigns one of five ratings: Very Weak, Weak, Moderate, Strong or Very Strong.
-- Displays a checklist and improvement suggestion.
+### 🔒 1. Password Strength Checker
+- Check the strength of a user-entered password.
+- Analyse password length and character variety.
+- Check for uppercase letters, lowercase letters, numbers and special symbols.
+- Display a numerical password strength score out of 100.
+- Show a strength rating and a checklist of password requirements.
+- Provide suggestions to improve password strength.
 
-### Secure password generator
-- Uses Python's `secrets` module instead of `random`.
-- Lets users select password length (8–64 in the website; backend accepts 4–128).
-- Supports uppercase, lowercase, numbers and symbols.
-- Can exclude confusing characters such as `0`, `O`, `1`, `l`, `I` and `|`.
-- Ensures each selected character category is represented.
-- Includes copy and regenerate controls.
+### 🔑 2. Secure Password Generator
+- Generate random passwords using Python's secure `secrets` module.
+- Choose the desired password length.
+- Select character types:
+  - Uppercase letters (A–Z)
+  - Lowercase letters (a–z)
+  - Numbers (0–9)
+  - Special symbols
+- Exclude confusing characters such as 0, O, 1, l and I.
+- Copy the generated password easily.
 
-### Interface
-- Dark navy, electric-blue and violet cybersecurity design.
-- Responsive layout for desktop and mobile.
-- Dark/light theme toggle.
-- Original local SVG shield illustration.
-- Flask API connects the frontend to Python logic.
+### 💻 3. Additional Features
+- Interactive web dashboard with a modern cybersecurity-inspired design.
+- Command-line interface (CLI) for terminal-based usage.
+- Numerical password strength scoring.
+- Customisable password generation.
+- Input validation and password generation checks.
 
-## Technology used
+---
 
-- Python 3
-- Flask
-- HTML5
-- CSS3
-- JavaScript
-- Python `secrets` module
+## 🛠️ Technologies Used
 
-## Project structure
+| Technology | Purpose |
+|---|---|
+| Python | Core programming and application logic |
+| Flask | Backend and web application |
+| HTML5 | Website structure |
+| CSS3 | Styling and dashboard design |
+| JavaScript | Frontend interactions |
+| Secrets Module | Secure random password generation |
+| Pytest | Application testing |
+
+---
+
+## 📁 Project Structure
 
 ```text
 AscentLabs_Python_Task7/
+│
 ├── backend/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── password_utils.py
-│   └── routes.py
+│   └── Python backend files
+│
 ├── frontend/
-│   ├── templates/
-│   │   └── index.html
-│   └── static/
-│       ├── css/style.css
-│       ├── js/script.js
-│       └── images/shield.svg
+│   └── HTML, CSS and JavaScript files
+│
+├── screenshots/
+│   ├── sample-run 1.jpg
+│   ├── sample-run 2.jpg
+│   └── website.png
+│
 ├── tests/
-│   └── test_password_utils.py
+│   └── Test files
+│
 ├── cli.py
 ├── sample_run.py
 ├── sample_run.txt
 ├── requirements.txt
-├── setup.bat
 ├── run_app.bat
 ├── run_sample.bat
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## Setup on Windows
+---
 
-1. Install Python 3.10 or newer.
-2. Extract this project ZIP.
-3. Open the extracted folder in VS Code.
-4. Double-click `setup.bat`, or run these commands in the terminal:
+## 🚀 How to Run the Project
+
+### Prerequisites
+- Python 3.9 or newer
+- VS Code (recommended)
+- Git (optional)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/ghoshsimran8-arch/AscentLabs_Python_Task7.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd AscentLabs_Python_Task7
+```
+
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
 ```
 
-## Run the website
+### Step 4: Activate the Virtual Environment
+
+For Windows Command Prompt:
+
+```cmd
+venv\Scripts\activate
+```
+
+For Windows PowerShell, if script execution is restricted, you can use the virtual environment's Python executable directly in the following steps.
+
+### Step 5: Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+If you haven't activated the virtual environment, use:
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### Step 6: Run the Web Application
 
 ```bash
 python -m backend.app
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+Alternatively, on Windows, you can run:
 
-Alternatively, double-click `run_app.bat` after setup.
+```text
+run_app.bat
+```
 
-## Run the terminal application
+### Step 7: Open the Website
+
+Visit the following address in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+## 🖥️ Running the Terminal Version
+
+To run the command-line application:
 
 ```bash
 python cli.py
 ```
 
-The terminal version offers a menu to check password strength, generate a password, or exit.
-
-## Create the terminal sample screenshot
-
-The project includes a repeatable demo specifically for the Ascent Labs README requirement.
-
-1. Open the project folder in VS Code.
-2. Open Terminal → New Terminal.
-3. Activate the virtual environment if you created one:
-
-```bash
-venv\Scripts\activate
-```
-
-4. Run:
+To view the complete sample interaction:
 
 ```bash
 python sample_run.py
 ```
 
-5. Maximise the terminal, make sure the complete output is visible, and take a screenshot.
-6. Save the screenshot as `screenshots/terminal-sample.png` and add it to this README if desired.
-
-`sample_run.py` uses a fictional example password for analysis and generates a fresh random demo password each time. Do not use the generated demo password for a real account.
-
-A saved text transcript is also included in `sample_run.txt`. The demo output is illustrative and may differ in the generated password.
-
-## Run tests
-
-Install pytest if needed:
-
-```bash
-pip install pytest
-pytest -q
-```
-## 📸 Project Screenshots
-
-### 1. Terminal Sample Run – Part 1
-![Terminal Sample Run 1](screenshots/sample-run%201.jpg)
-
-### 2. Terminal Sample Run – Part 2
-![Terminal Sample Run 2](screenshots/sample-run%202.jpg)
-
-### 3. Website Preview
-![CRYPTGUARD Website](screenshots/website.jpg)
-
-
-## Strength score logic
-
-The score is calculated from length and character variety. Length contributes up to 30 points; uppercase contributes 15, lowercase 15, numbers 20 and symbols 20. The total is capped at 100. The score is a simple learning-oriented heuristic and does not test against breached-password lists or estimate real-world cracking time.
-
-## Security considerations
-
-- Password generation uses Python's `secrets` module.
-- The application does not write passwords to files or a database.
-- Flask responses use `Cache-Control: no-store`.
-- Use HTTPS and a production WSGI server before deploying publicly.
-- Do not enable debug mode in production.
-- Use a trusted password manager for unique passwords.
-
-## Future improvements
-
-- Add a password blocklist check without storing submitted passwords.
-- Add more detailed passphrase guidance.
-- Add accessibility and automated browser tests.
-- Add deployment-specific configuration and secure secret management.
+The sample run demonstrates password strength checking, numerical scoring, custom password generation and the option to exit the application.
 
 ---
 
-**CRYPTGUARD — Check. Generate. Protect.**
+## 📸 Project Screenshots
+
+### 1. Terminal Sample Run – Part 1
+
+Shows password strength analysis, the numerical score, rating and password requirement checklist.
+
+![Terminal Sample Run Part 1](screenshots/sample-run%201.jpg)
+
+### 2. Terminal Sample Run – Part 2
+
+Shows the custom password generation process, selected character options and the generated password.
+
+![Terminal Sample Run Part 2](screenshots/sample-run%202.jpg)
+
+### 3. CRYPTGUARD Website Dashboard
+
+A preview of the CRYPTGUARD web application, featuring the password strength checker and secure password generator.
+
+![CRYPTGUARD Website Dashboard](screenshots/website.png)
+
+---
+
+## 📚 What I Learned
+
+Working on this project helped me bring together several Python concepts I had learned throughout my internship.
+
+Some of the key things I practised were:
+
+- Working with strings and character manipulation.
+- Using conditional statements, loops and functions.
+- Understanding random password generation and Python's `secrets` module.
+- Implementing password strength scoring logic.
+- Building a web application using Flask.
+- Connecting frontend components with backend functionality.
+- Organising code into separate modules.
+- Testing and debugging the application.
+
+I also explored how small security-focused features can make an application more practical and useful.
+
+---
+
+## 🌟 Task 7 – Level-Up Features
+
+As part of the additional requirements, I implemented:
+
+- A numerical password strength score out of 100.
+- An option to exclude confusing characters during password generation.
+
+These features make the password generator more flexible and the strength checker more informative.
+
+---
+
+## 👩‍💻 Internship Project
+
+**Internship:** Python Programming Internship  
+**Organisation:** Ascent Labs  
+**Task:** Task 7 – Password Strength Checker & Generator  
+**Project Name:** CRYPTGUARD
+
+🔗 **GitHub Repository:**  
+https://github.com/ghoshsimran8-arch/AscentLabs_Python_Task7
+
+---
+
+*Built with Python, Flask and a focus on better password habits. 🔐*
